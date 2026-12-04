@@ -13,35 +13,36 @@
 //X =========================== Private Functions =================================|
 
 //! Init Window
-int Application::InitWindow(){
-
-    if(!glfwInit()){
+int Application::InitWindow() {
+    if (!glfwInit()) {
         APP_ERROR("INITIALIZE::FAILED");
         return -2;
     }
 
+    // Set hints BEFORE creating the window
+    glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
+    glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
+    glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
+
     appWindow = std::make_unique<Window>(
-        WindowContext{"Main Window", 800, 600},
+        WindowContext{"Main Window", 1200, 800},
         nullptr
     );
     return 0;
 }
 
 //! Init API
-int Application::InitAPI() { //! OpenGL Currently
+int Application::InitAPI() {
+    GLFWwindow* mainWin = appWindow->GetNativeWindow();
+    glfwMakeContextCurrent(mainWin);
 
-    // OpenGL
-    glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
-    glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
-    glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
-
-    // GLAD For OpenGL Context
     if (!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress)) {
         APP_ERROR("Failed to initialize GLAD!");
         return -3;
     }
 
-    APP_INFO("OpenGL Loaded: ", (const char*)glGetString(GL_VERSION));
+    glEnable(GL_DEPTH_TEST);
+    APP_INFO("OpenGL Loaded: {}", (const char*)glGetString(GL_VERSION));
 
     return 0;
 }

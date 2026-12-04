@@ -108,7 +108,7 @@ public:
 
         ImGui::Begin("Engine Inspector");
         ImGui::Text("FPS: %.1f (%.3f ms)", ImGui::GetIO().Framerate, 1000.0f / ImGui::GetIO().Framerate);
-        ImGui::ColorEdit4("Background Color", Settings::wind_Settings[0].backgroundColor.col);
+        ImGui::ColorEdit4("Background Color", Settings::window_Settings[0].backgroundColor.col);
         ImGui::Checkbox("Show ImGui Demo Window", &m_ShowDemoWindow);
         ImGui::End();
 

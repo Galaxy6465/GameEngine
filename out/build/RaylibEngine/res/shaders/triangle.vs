@@ -6,18 +6,16 @@ layout (location = 2) in vec2 aTexCoord;
 out vec3 ourColor;
 out vec2 TexCoord;
 
-uniform float x;
-uniform float y;
+
+uniform mat4 model;
+uniform mat4 projection;
+uniform mat4 view;
+uniform float w;
 
 void main()
 {
-    vec3 pos = aPos;
 
-    pos.x += 0.5 * cos(x);
-    pos.y += 0.5 * sin(y);
-
-    
-    gl_Position = vec4(pos, 1.0);
+    gl_Position = projection * view * model * vec4(aPos, w);
     ourColor = aColor;
     TexCoord = aTexCoord;
 }

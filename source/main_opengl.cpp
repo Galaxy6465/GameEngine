@@ -1,5 +1,3 @@
-#include <iostream>
-
 #include "Core/Log.h"
 #include "Application/Application.h"
 
